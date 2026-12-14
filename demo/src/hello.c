@@ -22,9 +22,7 @@ void *run(void *arg) {
     j->result = 1000L * (j->id + 1);
     printf("  thread %d (%s): done\n", j->id, j->name);
     fflush(stdout);
-    if (j->id == 1)
-        pthread_exit(j);    // ends the thread with a value, from anywhere
-    return j;               // the same, from the end of the routine: a void pointer
+    return j;           // a void pointer: here, the job itself (or pthread_exit(j))
 }
 
 int main(int argc, char *argv[]) {
