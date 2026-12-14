@@ -1,7 +1,8 @@
 /* Demo 3 - a thread waits for a change of shared state without spinning:
  * a condition variable, always with its mutex, always in a while.
- *   ./cond_demo        the worker waits for ready; main sets it after 2 s
- *   ./cond_demo spin   the same wait as a busy loop: watch the CPU with top */
+ *   ./cond_demo        the worker sleeps in cond_wait; main sets ready after 2 s
+ *   ./cond_demo spin   the same wait as a busy loop: lock, test, unlock, again
+ * Both print how many times the worker looked at ready before it was set. */
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,10 +16,12 @@ pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
 int spin = 0;
 
 void *worker(void *arg) {
+    long checks = 0;                        // how many times ready was tested
     printf("  worker: waiting for the frame to be ready%s\n", spin ? " (spinning)" : "");
     fflush(stdout);
     pthread_mutex_lock(&lock);
     while (!ready) {
+        checks++;
         if (spin) {                         // busy waiting: release, retry, burn CPU
             pthread_mutex_unlock(&lock);
             pthread_mutex_lock(&lock);
@@ -27,7 +30,7 @@ void *worker(void *arg) {
         }
     }
     pthread_mutex_unlock(&lock);
-    printf("  worker: ready, compositing the frame\n");
+    printf("  worker: ready after %ld %s, compositing the frame\n", checks, spin ? "checks" : "wake-up(s)");
     return NULL;
 }
 
