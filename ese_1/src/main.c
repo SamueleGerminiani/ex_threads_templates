@@ -15,9 +15,15 @@ char frame[HEIGHT][WIDTH + 1];
 // adds up the iterations in the band. It receives a struct band through the
 // void pointer and returns NULL
 void *renderBand(void *arg) {
+    // The argument is the address of a struct band: cast the void pointer
     struct band *b = NULL;
 
+    // Render the rows of the band, from first (included) to last (excluded):
+    // renderRow(y, frame[y]) writes row y into the frame and returns the
+    // iterations it took, to be added up in b->iterations
+    for (int y = b->first; y < b->last; y++) {
 
+    }
 
     return NULL;
 }
