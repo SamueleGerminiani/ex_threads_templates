@@ -1,6 +1,6 @@
 /* Demo 1 - threads are created, run a function, and are joined.
- * Three threads receive a struct each, print, and return a value that the
- * main thread collects with pthread_join. */
+ * Three threads receive a struct each, print, and return a pointer that the
+ * main thread collects with pthread_join and uses: the job, with its result. */
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,10 +19,12 @@ void *run(void *arg) {
     printf("  thread %d (%s): starting, pid %d, same as main\n", j->id, j->name, getpid());
     fflush(stdout);
     sleep(1 + j->id % 2);
-    j->result = 1000L * j->id;
+    j->result = 1000L * (j->id + 1);
     printf("  thread %d (%s): done\n", j->id, j->name);
     fflush(stdout);
-    return j;           // a void pointer: here, the job itself
+    if (j->id == 1)
+        pthread_exit(j);    // ends the thread with a value, from anywhere
+    return j;               // the same, from the end of the routine: a void pointer
 }
 
 int main(int argc, char *argv[]) {
@@ -41,7 +43,8 @@ int main(int argc, char *argv[]) {
         int rc = pthread_join(tid[i], &result);
         if (rc != 0)
             errExitThread("pthread_join", rc);
-        printf("main: joined thread %d, result %ld\n", i, ((struct job *)result)->result);
+        struct job *done = (struct job *)result;    // the cast: the compiler checks nothing
+        printf("main: joined thread %d (%s): result %ld\n", i, done->name, done->result);
     }
     return 0;
 }
