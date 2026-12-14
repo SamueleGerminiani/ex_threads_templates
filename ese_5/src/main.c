@@ -52,9 +52,12 @@ int main(int argc, char *argv[]) {
             // fork failed: print a message using 'errExit'
 
         } else if (1 /*change this*/) {
+            // Child: render the rows from first to last (excluded) into the
+            // shared frame, (*frame)[y], with renderRow, then exit(0)
             int first = HEIGHT * i / children, last = HEIGHT * (i + 1) / children;
+            for (int y = first; y < last; y++) {
 
-
+            }
 
         }
         // Parent: keep creating children

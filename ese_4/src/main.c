@@ -17,8 +17,12 @@ struct queue jobs;
 // row and the jobs left in the queue), then returns the rows it rendered
 // as its result, through the pointer it received (an int of the main thread)
 void *worker(void *arg) {
+    // The argument is the address of this worker's counter in main: cast
+    // the void pointer and start the count at 0
     int *rendered = NULL;
 
+    // Take rows with queueTake until it returns -1 (queue empty and closed):
+    // render row y into frame[y] with renderRow and count it
     int y = -1;
     while (1 /*change this*/) {
         report_job(y, jobs.count);
