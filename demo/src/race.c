@@ -28,8 +28,11 @@ void *work(void *arg) {
 int main(int argc, char *argv[]) {
     lock = argc > 1;
     pthread_t a, b;
-    int rc;
-    if ((rc = pthread_create(&a, NULL, work, NULL)) != 0 || (rc = pthread_create(&b, NULL, work, NULL)) != 0)
+    int rc = pthread_create(&a, NULL, work, NULL);
+    if (rc != 0)
+        errExitThread("pthread_create", rc);
+    rc = pthread_create(&b, NULL, work, NULL);
+    if (rc != 0)
         errExitThread("pthread_create", rc);
     pthread_join(a, NULL);
     pthread_join(b, NULL);
