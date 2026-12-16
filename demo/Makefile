@@ -4,8 +4,8 @@ CFLAGS=-Wall -std=gnu99 -O2 -pthread
 LDFLAGS=-pthread
 INCLUDES=-I./inc
 
-PROGS=hello_demo race_demo cond_demo lost_demo exit_demo
-SRCS=src/errExit.c src/hello.c src/race.c src/cond.c src/lost.c src/exit.c
+PROGS=hello_demo race_demo cond_demo exit_demo
+SRCS=src/errExit.c src/hello.c src/race.c src/cond.c src/exit.c
 OBJS=$(SRCS:.c=.o)
 
 all: $(PROGS)
